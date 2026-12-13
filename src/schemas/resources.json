@@ -1,0 +1,2378 @@
+{
+  "definitions": {
+    "BodyCondition": {
+      "properties": {
+        "field": {
+          "const": "http.request.body",
+          "description": "HTTP request body.",
+          "title": "Field",
+          "type": "string"
+        },
+        "operator": {
+          "$ref": "#/definitions/BodyOperator",
+          "description": "String matching operator applied to the request body."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          ],
+          "description": "The body content to match.",
+          "minLength": 1,
+          "title": "Value"
+        }
+      },
+      "required": [
+        "field",
+        "operator",
+        "value"
+      ],
+      "title": "BodyCondition",
+      "type": "object"
+    },
+    "BodyOperator": {
+      "enum": [
+        "eq",
+        "ne",
+        "regex",
+        "not_regex",
+        "contains",
+        "not_contains",
+        "begins_with",
+        "not_begins_with",
+        "ends_with",
+        "not_ends_with",
+        "contains_word",
+        "not_contains_word",
+        "in",
+        "not_in"
+      ],
+      "title": "BodyOperator",
+      "type": "string"
+    },
+    "BotActionTokenScoreCondition": {
+      "properties": {
+        "field": {
+          "const": "action_token.score",
+          "description": "Bot action-token score.",
+          "title": "Field",
+          "type": "string"
+        },
+        "field_key": {
+          "description": "Name of the action the action-token was issued for.",
+          "title": "Field Key",
+          "type": "string"
+        },
+        "operator": {
+          "$ref": "#/definitions/BotActionTokenScoreOperator",
+          "description": "Comparison operator applied to the action-token score."
+        },
+        "value": {
+          "description": "Action-token score threshold to compare against.",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Value",
+          "type": "number"
+        }
+      },
+      "required": [
+        "field",
+        "operator",
+        "value",
+        "field_key"
+      ],
+      "title": "BotActionTokenScoreCondition",
+      "type": "object"
+    },
+    "BotActionTokenScoreOperator": {
+      "enum": [
+        "lt",
+        "gt",
+        "le",
+        "ge"
+      ],
+      "title": "BotActionTokenScoreOperator",
+      "type": "string"
+    },
+    "CookieCondition": {
+      "properties": {
+        "field": {
+          "const": "http.request.cookie",
+          "description": "HTTP request cookie.",
+          "title": "Field",
+          "type": "string"
+        },
+        "field_key": {
+          "description": "Name of the cookie to inspect.",
+          "title": "Field Key",
+          "type": "string"
+        },
+        "operator": {
+          "$ref": "#/definitions/CookieOperator",
+          "description": "String matching operator applied to the cookie value."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Cookie value(s) to match.",
+          "title": "Value"
+        }
+      },
+      "required": [
+        "field",
+        "operator",
+        "value",
+        "field_key"
+      ],
+      "title": "CookieCondition",
+      "type": "object"
+    },
+    "CookieOperator": {
+      "enum": [
+        "eq",
+        "ne",
+        "regex",
+        "not_regex",
+        "contains",
+        "not_contains",
+        "begins_with",
+        "not_begins_with",
+        "ends_with",
+        "not_ends_with",
+        "contains_word",
+        "not_contains_word",
+        "exists",
+        "does_not_exist",
+        "in",
+        "not_in"
+      ],
+      "title": "CookieOperator",
+      "type": "string"
+    },
+    "CrowdStrikeConfig": {
+      "description": "Configuration for a CrowdStrike Next-Gen SIEM HEC raw endpoint.",
+      "properties": {
+        "endpoint": {
+          "description": "HTTPS HEC endpoint ending in /raw.",
+          "title": "Endpoint",
+          "type": "string"
+        }
+      },
+      "required": [
+        "endpoint"
+      ],
+      "title": "CrowdStrikeConfig",
+      "type": "object"
+    },
+    "CustomOrigin": {
+      "description": "Defines a standard HTTP(S) custom origin server endpoint.",
+      "properties": {
+        "custom_http_port": {
+          "anyOf": [
+            {
+              "maximum": 65535,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional custom HTTP port for the origin server.",
+          "title": "Custom Http Port"
+        },
+        "custom_https_port": {
+          "anyOf": [
+            {
+              "maximum": 65535,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional custom HTTPS port for the origin server.",
+          "title": "Custom Https Port"
+        },
+        "enable_mtls": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Enable mTLS for the custom origin.",
+          "title": "Enable Mtls"
+        },
+        "host": {
+          "anyOf": [
+            {
+              "format": "ipvanyaddress",
+              "type": "string"
+            },
+            {
+              "maxLength": 255,
+              "minLength": 1,
+              "type": "string"
+            }
+          ],
+          "description": "The hostname or IP address of the custom origin server.",
+          "title": "Host"
+        },
+        "mtls_certificate_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "ID of the MTLS certificate used for the custom origin.",
+          "title": "Mtls Certificate Id"
+        },
+        "protocol": {
+          "$ref": "#/definitions/Protocol",
+          "default": "HTTPS",
+          "description": "Protocol to be used for the custom origin."
+        }
+      },
+      "required": [
+        "host"
+      ],
+      "title": "CustomOrigin",
+      "type": "object"
+    },
+    "Domain": {
+      "description": "Represents a service hostname with aliases and path-to-origin mappings.",
+      "properties": {
+        "aliases": {
+          "description": "Additional host names (CNAME aliases) that should resolve to this domain.",
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Aliases",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "domain": {
+          "description": "Primary domain name used by the service.",
+          "minLength": 1,
+          "title": "Domain",
+          "type": "string"
+        },
+        "mappings": {
+          "description": "Domain routing mappings that connect path patterns to origins or origin sets.",
+          "items": {
+            "$ref": "#/definitions/DomainMappingTarget"
+          },
+          "minItems": 1,
+          "title": "Mappings",
+          "type": "array"
+        },
+        "uuid": {
+          "description": "The primary key.",
+          "format": "uuid",
+          "title": "Uuid",
+          "type": "string"
+        }
+      },
+      "required": [
+        "domain"
+      ],
+      "title": "Domain",
+      "type": "object"
+    },
+    "DomainMappingTarget": {
+      "description": "Defines routing target selection for a domain path mapping rule.",
+      "properties": {
+        "path_pattern": {
+          "anyOf": [
+            {
+              "maxLength": 255,
+              "minLength": 0,
+              "pattern": "^/[A-Za-z0-9_\\-\\.\\*\\$/~\\\"'\\@:\\+]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional path glob/prefix pattern used to match requests for this mapping target.",
+          "title": "Path Pattern"
+        },
+        "target_id": {
+          "description": "Identifier of the target entity referenced by target_type.",
+          "format": "uuid",
+          "title": "Target Id",
+          "type": "string"
+        },
+        "target_type": {
+          "$ref": "#/definitions/DomainMappingTargetType",
+          "description": "Mapping target type: direct origin or origin set."
+        },
+        "uuid": {
+          "description": "The primary key.",
+          "format": "uuid",
+          "title": "Uuid",
+          "type": "string"
+        }
+      },
+      "required": [
+        "target_type",
+        "target_id"
+      ],
+      "title": "DomainMappingTarget",
+      "type": "object"
+    },
+    "DomainMappingTargetType": {
+      "enum": [
+        "origin",
+        "origin_set"
+      ],
+      "title": "DomainMappingTargetType",
+      "type": "string"
+    },
+    "GeoCountryOperator": {
+      "enum": [
+        "eq",
+        "ne",
+        "in",
+        "not_in"
+      ],
+      "title": "GeoCountryOperator",
+      "type": "string"
+    },
+    "GeoRestriction": {
+      "description": "Defines country-based allow/deny access restrictions for service traffic.",
+      "properties": {
+        "countries": {
+          "description": "ISO 3166-1 alpha-2 country codes to which the restriction policy applies.",
+          "items": {
+            "pattern": "^\\w{2}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Countries",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "mode": {
+          "$ref": "#/definitions/GeoRestrictionMode",
+          "description": "Restriction policy for listed countries: allow or deny."
+        }
+      },
+      "required": [
+        "mode"
+      ],
+      "title": "GeoRestriction",
+      "type": "object"
+    },
+    "GeoRestrictionMode": {
+      "enum": [
+        "allow",
+        "deny"
+      ],
+      "title": "GeoRestrictionMode",
+      "type": "string"
+    },
+    "HTTPSConfig": {
+      "description": "Configuration for an HTTPS log destination.",
+      "properties": {
+        "endpoint": {
+          "description": "Endpoint URL starting with https://, with optional query parameters.",
+          "title": "Endpoint",
+          "type": "string"
+        },
+        "request_headers": {
+          "description": "List of HTTP headers to include in the request to the HTTPS endpoint.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Request Headers",
+          "type": "array"
+        },
+        "use_insecure": {
+          "default": false,
+          "description": "May skip verification of the HTTPS endpoint's SSL certificate.",
+          "title": "Use Insecure",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "endpoint"
+      ],
+      "title": "HTTPSConfig",
+      "type": "object"
+    },
+    "HttpMethod": {
+      "enum": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "DELETE",
+        "CONNECT",
+        "OPTIONS",
+        "TRACE",
+        "PATCH",
+        "QUERY"
+      ],
+      "title": "HttpMethod",
+      "type": "string"
+    },
+    "IpAsnCondition": {
+      "properties": {
+        "field": {
+          "const": "client.ip.asn",
+          "description": "Client IP ASN.",
+          "title": "Field",
+          "type": "string"
+        },
+        "operator": {
+          "$ref": "#/definitions/IpAsnOperator",
+          "description": "Comparison operator applied to the ASN match."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "description": "A valid numeric 16-bit or 32-bit ASN.",
+              "maximum": 4294967295,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "items": {
+                "description": "A valid numeric 16-bit or 32-bit ASN.",
+                "maximum": 4294967295,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "type": "array"
+            }
+          ],
+          "description": "The ASN number or list of ASN numbers to match.",
+          "title": "Value"
+        }
+      },
+      "required": [
+        "field",
+        "operator",
+        "value"
+      ],
+      "title": "IpAsnCondition",
+      "type": "object"
+    },
+    "IpAsnOperator": {
+      "enum": [
+        "eq",
+        "ne",
+        "in",
+        "not_in"
+      ],
+      "title": "IpAsnOperator",
+      "type": "string"
+    },
+    "JaCondition": {
+      "properties": {
+        "field": {
+          "description": "Client JA3 or JA4 TLS fingerprint.",
+          "enum": [
+            "client.ja3",
+            "client.ja4"
+          ],
+          "title": "Field",
+          "type": "string"
+        },
+        "operator": {
+          "$ref": "#/definitions/JaOperator",
+          "description": "Comparison operator applied to the fingerprint."
+        },
+        "value": {
+          "description": "The JA3 or JA4 fingerprint to match.",
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "field",
+        "operator",
+        "value"
+      ],
+      "title": "JaCondition",
+      "type": "object"
+    },
+    "JaOperator": {
+      "enum": [
+        "eq",
+        "ne",
+        "in",
+        "not_in"
+      ],
+      "title": "JaOperator",
+      "type": "string"
+    },
+    "JsonParamCondition": {
+      "properties": {
+        "field": {
+          "const": "http.request.json_param",
+          "description": "JSON body parameter.",
+          "title": "Field",
+          "type": "string"
+        },
+        "field_key": {
+          "description": "JSON path/key of the parameter to inspect.",
+          "title": "Field Key",
+          "type": "string"
+        },
+        "operator": {
+          "$ref": "#/definitions/JsonParamOperator",
+          "description": "String matching operator applied to the JSON parameter value."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "JSON parameter value(s) to match.",
+          "title": "Value"
+        }
+      },
+      "required": [
+        "field",
+        "operator",
+        "value",
+        "field_key"
+      ],
+      "title": "JsonParamCondition",
+      "type": "object"
+    },
+    "JsonParamOperator": {
+      "enum": [
+        "eq",
+        "ne",
+        "regex",
+        "not_regex",
+        "contains",
+        "not_contains",
+        "begins_with",
+        "not_begins_with",
+        "ends_with",
+        "not_ends_with",
+        "contains_word",
+        "not_contains_word",
+        "exists",
+        "does_not_exist",
+        "in",
+        "not_in"
+      ],
+      "title": "JsonParamOperator",
+      "type": "string"
+    },
+    "Location": {
+      "description": "Represents a geographic location (country/subdivision) for policy targeting.",
+      "properties": {
+        "country": {
+          "description": "ISO 3166-1 alpha-2 country code of the location.",
+          "pattern": "^\\w{2}$",
+          "title": "Country",
+          "type": "string"
+        },
+        "subdivision": {
+          "anyOf": [
+            {
+              "maxLength": 3,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional ISO 3166-2 subdivision suffix for the country (e.g., CA for US-CA).",
+          "title": "Subdivision"
+        }
+      },
+      "required": [
+        "country"
+      ],
+      "title": "Location",
+      "type": "object"
+    },
+    "LogDestination": {
+      "description": "Update/read schema where destination credentials are optional.",
+      "properties": {
+        "anonymize_ip": {
+          "description": "Whether IP addresses should be anonymized before delivery.",
+          "title": "Anonymize Ip",
+          "type": "boolean"
+        },
+        "credentials": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Credentials used to authenticate with the log destination.",
+          "title": "Credentials",
+          "writeOnly": true
+        },
+        "crowdstrike": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/CrowdStrikeConfig"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Configuration for a CrowdStrike Next-Gen SIEM log destination."
+        },
+        "https": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/HTTPSConfig"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Configuration for an HTTPS log destination."
+        },
+        "log_file_format": {
+          "$ref": "#/definitions/LogFileFormat",
+          "description": "Format used for delivered access-log files."
+        },
+        "max_gap_seconds": {
+          "default": 60,
+          "description": "Maximum allowed gap in seconds between log samples.",
+          "exclusiveMinimum": 0,
+          "maximum": 600,
+          "minimum": 60,
+          "title": "Max Gap Seconds",
+          "type": "integer"
+        },
+        "max_samples_per_object": {
+          "default": 100000,
+          "description": "Maximum number of samples per log object.",
+          "exclusiveMinimum": 0,
+          "maximum": 250000,
+          "minimum": 10000,
+          "title": "Max Samples Per Object",
+          "type": "integer"
+        },
+        "name": {
+          "description": "Human-readable name for the log destination.",
+          "title": "Name",
+          "type": "string"
+        },
+        "new_relic": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/NewRelicConfig"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "New Relic regional configuration."
+        },
+        "object_name": {
+          "anyOf": [
+            {
+              "maxLength": 1024,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Template for naming log files delivered to the destination.",
+          "title": "Object Name"
+        },
+        "otlp": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/OTLPConfig"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Configuration for an OTLP/HTTP log destination."
+        },
+        "request_headers": {
+          "description": "Request header names collected when request_headers is selected.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Request Headers",
+          "type": "array"
+        },
+        "response_headers": {
+          "description": "Response header names collected when response_headers is selected.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Response Headers",
+          "type": "array"
+        },
+        "s3_bucket": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Bucket or channel required for S3, S3-compatible, and Hydrolix destinations.",
+          "title": "S3 Bucket"
+        },
+        "s3_domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional custom domain for the S3-compatible log endpoint.",
+          "title": "S3 Domain"
+        },
+        "s3_path": {
+          "description": "Object path prefix inside the log bucket.",
+          "title": "S3 Path",
+          "type": "string"
+        },
+        "s3_region": {
+          "description": "AWS region where the log bucket is located.",
+          "title": "S3 Region",
+          "type": "string"
+        },
+        "selected_fields": {
+          "description": "List of log fields to include in the delivered log files.",
+          "items": {
+            "$ref": "#/definitions/LogField"
+          },
+          "title": "Selected Fields",
+          "type": "array"
+        },
+        "source": {
+          "$ref": "#/definitions/LogSourceType",
+          "default": "TRAFFIC",
+          "description": "Type of logs delivered to this destination."
+        },
+        "splunk": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/SplunkConfig"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Configuration for the Splunk Http Event Collector (HEC) log destination."
+        },
+        "timestamp_format": {
+          "$ref": "#/definitions/TimestampFormat",
+          "default": "iso8601",
+          "description": "Format used for timestamps in the delivered log files."
+        },
+        "type": {
+          "$ref": "#/definitions/LogDestinationType",
+          "description": "Log destination backend type."
+        },
+        "uuid": {
+          "description": "The primary key.",
+          "format": "uuid",
+          "title": "Uuid",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "type",
+        "s3_path",
+        "s3_region",
+        "anonymize_ip",
+        "log_file_format"
+      ],
+      "title": "LogDestination",
+      "type": "object"
+    },
+    "LogDestinationType": {
+      "enum": [
+        "S3",
+        "S3_COMPATIBLE",
+        "HYDROLIX",
+        "OTLP",
+        "SPLUNK",
+        "HTTPS",
+        "CROWDSTRIKE",
+        "NEW_RELIC"
+      ],
+      "title": "LogDestinationType",
+      "type": "string"
+    },
+    "LogField": {
+      "enum": [
+        "unified_logs_behavior_id",
+        "is_cached",
+        "client_asn",
+        "client_asn_name",
+        "client_ip",
+        "content_encoding",
+        "content_type",
+        "cookie",
+        "geo_location",
+        "geo_location_city",
+        "geo_location_subdivision",
+        "domain",
+        "method",
+        "http_version",
+        "midgress_bytes",
+        "origin_bytes",
+        "protocol",
+        "provider",
+        "detailed_result_type",
+        "query_params",
+        "range",
+        "referer",
+        "request_headers",
+        "response_bytes",
+        "response_headers",
+        "server_ip",
+        "service_id",
+        "service_uid",
+        "status_code",
+        "status_phrase",
+        "time_taken",
+        "timestamp",
+        "turnaround_time",
+        "path",
+        "user_agent",
+        "x_forwarded_for",
+        "action",
+        "mitigation_source",
+        "custom_rule",
+        "rate_limit_rule",
+        "found_indicators",
+        "severity_level",
+        "incident_details",
+        "match_reason",
+        "matched_location",
+        "matched_parameter",
+        "matched_sample",
+        "tls_version",
+        "ja3",
+        "ja4",
+        "user_reputation"
+      ],
+      "title": "LogField",
+      "type": "string"
+    },
+    "LogFileFormat": {
+      "enum": [
+        "json-list",
+        "json-object",
+        "json-line-delimited",
+        "csv",
+        "otlp"
+      ],
+      "title": "LogFileFormat",
+      "type": "string"
+    },
+    "LogSourceType": {
+      "enum": [
+        "TRAFFIC",
+        "SECURITY"
+      ],
+      "title": "LogSourceType",
+      "type": "string"
+    },
+    "MethodCondition": {
+      "properties": {
+        "field": {
+          "const": "http.request.method",
+          "description": "HTTP request method.",
+          "title": "Field",
+          "type": "string"
+        },
+        "operator": {
+          "$ref": "#/definitions/MethodOperator",
+          "description": "Comparison operator applied to the HTTP method."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/definitions/HttpMethod"
+              },
+              "type": "array"
+            },
+            {
+              "$ref": "#/definitions/HttpMethod"
+            }
+          ],
+          "description": "HTTP method(s) to match.",
+          "title": "Value"
+        }
+      },
+      "required": [
+        "field",
+        "operator",
+        "value"
+      ],
+      "title": "MethodCondition",
+      "type": "object"
+    },
+    "MethodOperator": {
+      "enum": [
+        "eq",
+        "ne",
+        "in",
+        "not_in"
+      ],
+      "title": "MethodOperator",
+      "type": "string"
+    },
+    "MslOrigin": {
+      "description": "Update/read schema where MSL credentials are optional.",
+      "properties": {
+        "host": {
+          "description": "Hostname of the MSL origin endpoint.",
+          "maxLength": 255,
+          "minLength": 1,
+          "title": "Host",
+          "type": "string"
+        },
+        "msl_data": {
+          "anyOf": [
+            {
+              "maxLength": 1024,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "MSL v4 payload data.",
+          "title": "Msl Data",
+          "writeOnly": true
+        },
+        "msl_secret": {
+          "anyOf": [
+            {
+              "maxLength": 1024,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "MSL v4 secret value.",
+          "title": "Msl Secret",
+          "writeOnly": true
+        },
+        "nonce": {
+          "anyOf": [
+            {
+              "maxLength": 1024,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "MSL v5 nonce value.",
+          "title": "Nonce",
+          "writeOnly": true
+        },
+        "secret_key": {
+          "anyOf": [
+            {
+              "maxLength": 1024,
+              "minLength": 10,
+              "pattern": "^[a-zA-Z0-9]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "MSL v5 secret key.",
+          "title": "Secret Key",
+          "writeOnly": true
+        },
+        "version": {
+          "default": 5,
+          "description": "MSL protocol version. Set secret-key/nonce for '5' or msl_data/msl_secret for '4'.",
+          "enum": [
+            4,
+            5
+          ],
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "host"
+      ],
+      "title": "MslOrigin",
+      "type": "object"
+    },
+    "NewRelicConfig": {
+      "additionalProperties": false,
+      "description": "New Relic OTLP region; endpoints are determined by the region.",
+      "properties": {
+        "region": {
+          "enum": [
+            "US",
+            "EU"
+          ],
+          "title": "Region",
+          "type": "string"
+        }
+      },
+      "required": [
+        "region"
+      ],
+      "title": "NewRelicConfig",
+      "type": "object"
+    },
+    "OTLPConfig": {
+      "description": "Configuration for an OTLP/HTTP log destination.",
+      "properties": {
+        "enable_mtls": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Enable mTLS for the OTLP collector.",
+          "title": "Enable Mtls"
+        },
+        "endpoint": {
+          "description": "OTLP collector URL starting with http:// or https://.",
+          "title": "Endpoint",
+          "type": "string"
+        },
+        "mtls_certificate_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "ID of the self-managed certificate used for OTLP mTLS.",
+          "title": "Mtls Certificate Id"
+        }
+      },
+      "required": [
+        "endpoint"
+      ],
+      "title": "OTLPConfig",
+      "type": "object"
+    },
+    "Origin": {
+      "description": "Defines an origin endpoint and advanced connection settings for content retrieval.",
+      "properties": {
+        "custom_origin": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/CustomOrigin"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Custom origin configuration."
+        },
+        "disabled": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Whether the origin is disabled.",
+          "title": "Disabled"
+        },
+        "msl_origin": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/MslOrigin"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "MSL origin configuration."
+        },
+        "path": {
+          "default": "/",
+          "description": "Path prefix for the origin.",
+          "maxLength": 2048,
+          "minLength": 1,
+          "title": "Path",
+          "type": "string"
+        },
+        "s3_origin": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/S3Origin"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "S3 origin configuration."
+        },
+        "shield": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/OriginShield"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Origin shield configuration."
+        },
+        "sni_hostname": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "SNI hostname for SSL verification.",
+          "title": "Sni Hostname"
+        },
+        "timeout_ms": {
+          "anyOf": [
+            {
+              "maximum": 600000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Timeout in milliseconds for origin requests. Must be between 0 and 600,000 ms (10 minutes).",
+          "title": "Timeout Ms"
+        },
+        "uuid": {
+          "description": "The primary key.",
+          "format": "uuid",
+          "title": "Uuid",
+          "type": "string"
+        },
+        "verify_ssl": {
+          "default": true,
+          "description": "Whether to verify SSL certificates for origin requests.",
+          "title": "Verify Ssl",
+          "type": "boolean"
+        }
+      },
+      "title": "Origin",
+      "type": "object"
+    },
+    "OriginFailoverConfig": {
+      "description": "Defines status codes that trigger failover within an origin set.",
+      "properties": {
+        "failover_response_codes": {
+          "description": "HTTP response status codes that trigger failover to the next origin.",
+          "items": {
+            "type": "integer"
+          },
+          "title": "Failover Response Codes",
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "title": "OriginFailoverConfig",
+      "type": "object"
+    },
+    "OriginProbe": {
+      "description": "Health probe configuration used to detect origin failures.",
+      "properties": {
+        "expected_status_codes": {
+          "description": "HTTP status codes considered healthy. Empty means the default success range.",
+          "items": {
+            "maximum": 599,
+            "minimum": 100,
+            "type": "integer"
+          },
+          "title": "Expected Status Codes",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "host_header_override": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional Host header sent by the probe.",
+          "title": "Host Header Override"
+        },
+        "interval_seconds": {
+          "default": 10,
+          "description": "Interval in seconds between probe requests.",
+          "minimum": 1,
+          "title": "Interval Seconds",
+          "type": "integer"
+        },
+        "method": {
+          "$ref": "#/definitions/HttpMethod",
+          "default": "GET",
+          "description": "HTTP method used by the probe."
+        },
+        "name": {
+          "description": "Human-readable name for this origin probe.",
+          "maxLength": 255,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "num_failures_to_failover": {
+          "default": 3,
+          "description": "Consecutive failures required to fail over.",
+          "minimum": 1,
+          "title": "Num Failures To Failover",
+          "type": "integer"
+        },
+        "num_successes_to_recover": {
+          "default": 30,
+          "description": "Consecutive successes required to recover.",
+          "minimum": 1,
+          "title": "Num Successes To Recover",
+          "type": "integer"
+        },
+        "path": {
+          "description": "Path requested by the probe.",
+          "maxLength": 2048,
+          "minLength": 1,
+          "title": "Path",
+          "type": "string"
+        },
+        "timeout_ms": {
+          "default": 5000,
+          "description": "Probe request timeout in milliseconds. Must be lower than the probe interval.",
+          "maximum": 600000,
+          "minimum": 1,
+          "title": "Timeout Ms",
+          "type": "integer"
+        },
+        "uuid": {
+          "description": "The primary key.",
+          "format": "uuid",
+          "title": "Uuid",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "path"
+      ],
+      "title": "OriginProbe",
+      "type": "object"
+    },
+    "OriginSet": {
+      "description": "Represents a group of origins used for failover and high availability.",
+      "properties": {
+        "failover_config": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/OriginFailoverConfig"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Failover configuration specifying which response status codes trigger failover to the next origin."
+        },
+        "failover_on_probe_error": {
+          "default": false,
+          "description": "Whether to fail over to the next origin when the probe reports an error.",
+          "title": "Failover On Probe Error",
+          "type": "boolean"
+        },
+        "failover_on_traffic_errors": {
+          "default": true,
+          "description": "Whether to fail over to the next origin on traffic errors.",
+          "title": "Failover On Traffic Errors",
+          "type": "boolean"
+        },
+        "name": {
+          "description": "Human-readable name for this origin set.",
+          "maxLength": 255,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "origin_ids": {
+          "description": "Ordered list of IDs of the origins in this set. Each ID must reference an entry in the service 'origins' list.",
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "title": "Origin Ids",
+          "type": "array"
+        },
+        "probe_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "ID of the probe used to check the health of the origins in this set.",
+          "title": "Probe Id"
+        },
+        "type": {
+          "$ref": "#/definitions/OriginSetType",
+          "default": "failover",
+          "description": "Routing strategy for the set. Currently only 'failover' is supported."
+        },
+        "uuid": {
+          "description": "The primary key.",
+          "format": "uuid",
+          "title": "Uuid",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "OriginSet",
+      "type": "object"
+    },
+    "OriginSetType": {
+      "enum": [
+        "failover"
+      ],
+      "title": "OriginSetType",
+      "type": "string"
+    },
+    "OriginShield": {
+      "description": "Configures origin shield providers and shield location for cache offload.",
+      "properties": {
+        "location": {
+          "$ref": "#/definitions/Location",
+          "description": "Geographic location of the origin shield."
+        },
+        "providers": {
+          "description": "CDN providers eligible to act as the origin shield.",
+          "items": {
+            "$ref": "#/definitions/mngconfig__models__ProviderName"
+          },
+          "title": "Providers",
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "location"
+      ],
+      "title": "OriginShield",
+      "type": "object"
+    },
+    "Protocol": {
+      "enum": [
+        "HTTP",
+        "HTTPS",
+        "HTTP & HTTPS"
+      ],
+      "title": "Protocol",
+      "type": "string"
+    },
+    "ProtocolConfig": {
+      "description": "Defines client-facing protocol capabilities for the service.",
+      "properties": {
+        "enable_viewer_mtls": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Enable viewer mTLS ",
+          "title": "Enable Viewer Mtls"
+        },
+        "enable_websockets": {
+          "default": false,
+          "description": "Enable WebSocket traffic handling.",
+          "title": "Enable Websockets",
+          "type": "boolean"
+        },
+        "http2_enabled": {
+          "default": true,
+          "description": "Enable HTTP/2 support for client connections.",
+          "title": "Http2 Enabled",
+          "type": "boolean"
+        },
+        "http3_enabled": {
+          "default": false,
+          "description": "Enable HTTP/3 support for client connections.",
+          "title": "Http3 Enabled",
+          "type": "boolean"
+        },
+        "ipv6_enabled": {
+          "default": true,
+          "description": "Enable IPv6 support for client connections.",
+          "title": "Ipv6 Enabled",
+          "type": "boolean"
+        },
+        "viewer_mtls_truststore_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "ID of the truststore used for viewer mTLS",
+          "title": "Viewer Mtls Truststore Id"
+        }
+      },
+      "title": "ProtocolConfig",
+      "type": "object"
+    },
+    "RateLimitRule": {
+      "description": "Defines request-rate thresholds and mitigation actions for abuse protection.",
+      "properties": {
+        "action": {
+          "$ref": "#/definitions/WAFRateLimitRuleAction",
+          "default": "block",
+          "description": "Mitigation action taken when the rate limit is exceeded."
+        },
+        "block_custom_response_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Identifier of the custom response",
+          "title": "Block Custom Response Id"
+        },
+        "block_duration_seconds": {
+          "description": "Duration in seconds the client is blocked after exceeding the request threshold.",
+          "title": "Block Duration Seconds",
+          "type": "integer"
+        },
+        "condition": {
+          "$ref": "#/definitions/WafConditionOr",
+          "description": "Condition that requests must match to be counted by this rule."
+        },
+        "enabled": {
+          "default": true,
+          "description": "Whether this rate limit rule is active.",
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "name": {
+          "description": "Human-readable name for the rate limit rule. Must be unique.",
+          "title": "Name",
+          "type": "string"
+        },
+        "num_of_requests": {
+          "description": "Number of matching requests allowed within the time window.",
+          "title": "Num Of Requests",
+          "type": "integer"
+        },
+        "time_window_seconds": {
+          "description": "Duration in seconds of the sliding window used to count requests.",
+          "title": "Time Window Seconds",
+          "type": "integer"
+        },
+        "uuid": {
+          "description": "The primary key.",
+          "format": "uuid",
+          "title": "Uuid",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "condition",
+        "num_of_requests",
+        "time_window_seconds",
+        "block_duration_seconds"
+      ],
+      "title": "RateLimitRule",
+      "type": "object"
+    },
+    "RawUriCondition": {
+      "properties": {
+        "field": {
+          "const": "http.request.uri_raw",
+          "description": "Raw request URI.",
+          "title": "Field",
+          "type": "string"
+        },
+        "operator": {
+          "$ref": "#/definitions/RawUriOperator",
+          "description": "String matching operator applied to the raw URI."
+        },
+        "value": {
+          "description": "The raw URI to match.",
+          "maxLength": 2083,
+          "minLength": 1,
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "field",
+        "operator",
+        "value"
+      ],
+      "title": "RawUriCondition",
+      "type": "object"
+    },
+    "RawUriOperator": {
+      "enum": [
+        "eq",
+        "ne",
+        "regex",
+        "not_regex",
+        "contains",
+        "not_contains",
+        "begins_with",
+        "not_begins_with",
+        "ends_with",
+        "not_ends_with",
+        "contains_word",
+        "not_contains_word"
+      ],
+      "title": "RawUriOperator",
+      "type": "string"
+    },
+    "S3Origin": {
+      "description": "Update/read schema where AWS credentials are optional.",
+      "properties": {
+        "host": {
+          "description": "S3 endpoint hostname used as the origin.",
+          "maxLength": 255,
+          "minLength": 1,
+          "title": "Host",
+          "type": "string"
+        },
+        "is_private": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Whether the S3 bucket requires authenticated access.",
+          "title": "Is Private"
+        },
+        "is_static_website": {
+          "default": false,
+          "description": "Whether this S3 origin is configured as a static website endpoint.",
+          "title": "Is Static Website",
+          "type": "boolean"
+        },
+        "s3_aws_key": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "AWS access key ID used to authenticate to S3.",
+          "title": "S3 Aws Key",
+          "writeOnly": true
+        },
+        "s3_aws_region": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "AWS region where the S3 bucket is located.",
+          "title": "S3 Aws Region"
+        },
+        "s3_aws_secret": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "AWS secret access key used to authenticate to S3.",
+          "title": "S3 Aws Secret",
+          "writeOnly": true
+        },
+        "s3_bucket_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Name of the S3 bucket backing this origin.",
+          "title": "S3 Bucket Name"
+        }
+      },
+      "required": [
+        "host"
+      ],
+      "title": "S3Origin",
+      "type": "object"
+    },
+    "SplunkConfig": {
+      "description": "Configuration for Splunk HTTP Event Collector (HEC) log destination.",
+      "properties": {
+        "ca_cert": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The CA certificate for verifying the Splunk HEC endpoint, required if insecure send is set to False.",
+          "title": "Ca Cert"
+        },
+        "channel_id": {
+          "description": "A unique channel uuid.",
+          "title": "Channel Id",
+          "type": "string"
+        },
+        "url": {
+          "description": "Format: https://<host>:<port>/services/collector/raw, with optional query parameters.",
+          "title": "Url",
+          "type": "string"
+        },
+        "use_insecure": {
+          "default": false,
+          "description": "May skip verification of the Splunk HEC endpoint's SSL certificate.",
+          "title": "Use Insecure",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "url",
+        "channel_id"
+      ],
+      "title": "SplunkConfig",
+      "type": "object"
+    },
+    "TimestampFormat": {
+      "enum": [
+        "iso8601",
+        "unix"
+      ],
+      "title": "TimestampFormat",
+      "type": "string"
+    },
+    "UserCompute": {
+      "description": "Defines user-provided edge compute handlers and attached routes.",
+      "properties": {
+        "name": {
+          "description": "Human-readable name for the user compute function.",
+          "title": "Name",
+          "type": "string"
+        },
+        "origin_request": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Compute code executed on the origin-request event, before the request is sent to the origin.",
+          "title": "Origin Request"
+        },
+        "origin_response": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Compute code executed on the origin-response event, after the origin responds.",
+          "title": "Origin Response"
+        },
+        "routes": {
+          "description": "Host name and path combinations that trigger this compute function.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Routes",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "uuid": {
+          "description": "The primary key.",
+          "format": "uuid",
+          "title": "Uuid",
+          "type": "string"
+        },
+        "viewer_request": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Compute code executed on the viewer-request event, before the request reaches the CDN cache.",
+          "title": "Viewer Request"
+        },
+        "viewer_response": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Compute code executed on the viewer-response event, before the response reaches the end-user.",
+          "title": "Viewer Response"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "UserCompute",
+      "type": "object"
+    },
+    "WAFCustomRule": {
+      "description": "Defines a custom WAF rule with condition matching and enforcement action.",
+      "properties": {
+        "action": {
+          "$ref": "#/definitions/WAFCustomRuleAction",
+          "default": "block",
+          "description": "Enforcement action taken when the condition matches."
+        },
+        "block_custom_response_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Identifier of the custom response",
+          "title": "Block Custom Response Id"
+        },
+        "condition": {
+          "$ref": "#/definitions/WafConditionOr",
+          "description": "Condition that requests must match for this rule to apply."
+        },
+        "enabled": {
+          "default": true,
+          "description": "Whether this custom rule is active.",
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "ignore_params": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/WAFIgnoreActionParams"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Request part to ignore during evaluation. Required when action is 'ignore'."
+        },
+        "name": {
+          "description": "Human-readable name for the custom WAF rule. Must be unique.",
+          "title": "Name",
+          "type": "string"
+        },
+        "uuid": {
+          "description": "The primary key.",
+          "format": "uuid",
+          "title": "Uuid",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "condition"
+      ],
+      "title": "WAFCustomRule",
+      "type": "object"
+    },
+    "WAFCustomRuleAction": {
+      "enum": [
+        "block",
+        "log",
+        "allow",
+        "bypass_managed",
+        "ignore",
+        "challenge",
+        "interactive_challenge"
+      ],
+      "title": "WAFCustomRuleAction",
+      "type": "string"
+    },
+    "WAFIgnoreActionParams": {
+      "description": "Specifies request parts to ignore when evaluating custom WAF rules.",
+      "properties": {
+        "ignore_type": {
+          "$ref": "#/definitions/WAFIgnoreActionType",
+          "description": "Request part to ignore when evaluating custom WAF rules."
+        },
+        "value": {
+          "description": "Name/key of the request part identified by ignore_type to ignore.",
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "ignore_type",
+        "value"
+      ],
+      "title": "WAFIgnoreActionParams",
+      "type": "object"
+    },
+    "WAFIgnoreActionType": {
+      "enum": [
+        "json_body_param",
+        "indicators",
+        "query_param",
+        "header",
+        "cookie",
+        "url_encoded_form_param"
+      ],
+      "title": "WAFIgnoreActionType",
+      "type": "string"
+    },
+    "WAFRateLimitRuleAction": {
+      "enum": [
+        "block",
+        "log",
+        "challenge",
+        "interactive_challenge"
+      ],
+      "title": "WAFRateLimitRuleAction",
+      "type": "string"
+    },
+    "WafConditionAnd": {
+      "properties": {
+        "and": {
+          "description": "Conditions that must all match (logical AND) for this group to match.",
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "action_token.score": "#/definitions/BotActionTokenScoreCondition",
+                "client.geo.country": "#/definitions/service_config__waf_conditions__GeoCountryCondition",
+                "client.ip.address": "#/definitions/service_config__waf_conditions__IpCondition",
+                "client.ip.asn": "#/definitions/IpAsnCondition",
+                "client.ja3": "#/definitions/JaCondition",
+                "client.ja4": "#/definitions/JaCondition",
+                "http.request.body": "#/definitions/BodyCondition",
+                "http.request.cookie": "#/definitions/CookieCondition",
+                "http.request.header": "#/definitions/service_config__waf_conditions__HeaderCondition",
+                "http.request.json_param": "#/definitions/JsonParamCondition",
+                "http.request.method": "#/definitions/MethodCondition",
+                "http.request.path": "#/definitions/service_config__waf_conditions__PathCondition",
+                "http.request.query_param": "#/definitions/service_config__waf_conditions__QueryParamCondition",
+                "http.request.uri_raw": "#/definitions/RawUriCondition"
+              },
+              "propertyName": "field"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/definitions/BodyCondition"
+              },
+              {
+                "$ref": "#/definitions/BotActionTokenScoreCondition"
+              },
+              {
+                "$ref": "#/definitions/CookieCondition"
+              },
+              {
+                "$ref": "#/definitions/service_config__waf_conditions__GeoCountryCondition"
+              },
+              {
+                "$ref": "#/definitions/IpAsnCondition"
+              },
+              {
+                "$ref": "#/definitions/JaCondition"
+              },
+              {
+                "$ref": "#/definitions/JsonParamCondition"
+              },
+              {
+                "$ref": "#/definitions/MethodCondition"
+              },
+              {
+                "$ref": "#/definitions/RawUriCondition"
+              },
+              {
+                "$ref": "#/definitions/service_config__waf_conditions__HeaderCondition"
+              },
+              {
+                "$ref": "#/definitions/service_config__waf_conditions__IpCondition"
+              },
+              {
+                "$ref": "#/definitions/service_config__waf_conditions__PathCondition"
+              },
+              {
+                "$ref": "#/definitions/service_config__waf_conditions__QueryParamCondition"
+              }
+            ]
+          },
+          "minItems": 1,
+          "title": "And",
+          "type": "array"
+        }
+      },
+      "required": [
+        "and"
+      ],
+      "title": "WafConditionAnd",
+      "type": "object"
+    },
+    "WafConditionOr": {
+      "properties": {
+        "or": {
+          "description": "Condition groups where at least one must match (logical OR).",
+          "items": {
+            "$ref": "#/definitions/WafConditionAnd"
+          },
+          "minItems": 1,
+          "title": "Or",
+          "type": "array"
+        }
+      },
+      "required": [
+        "or"
+      ],
+      "title": "WafConditionOr",
+      "type": "object"
+    },
+    "mngconfig__models__ProviderName": {
+      "enum": [
+        "Fastly Compute",
+        "Cloudflare",
+        "Cloudfront",
+        "Azure CDN",
+        "Akamai",
+        "Other",
+        "Lumen",
+        "StackPath",
+        "EdgeNext",
+        "GCore",
+        "Highwinds",
+        "CacheFly",
+        "Fastly",
+        "Limelight",
+        "Edgio",
+        "CDNetworks",
+        "GCPCloudCDN",
+        "GCPMediaCDN",
+        "MainStreaming",
+        "Bunny",
+        "vCDN",
+        "Azure Front Door"
+      ],
+      "title": "ProviderName",
+      "type": "string"
+    },
+    "service_config__waf_conditions__GeoCountryCondition": {
+      "properties": {
+        "field": {
+          "const": "client.geo.country",
+          "description": "Client geographic country.",
+          "title": "Field",
+          "type": "string"
+        },
+        "operator": {
+          "$ref": "#/definitions/GeoCountryOperator",
+          "description": "Comparison operator applied to the country match."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "pattern": "^\\w{2}$",
+              "type": "string"
+            },
+            {
+              "items": {
+                "pattern": "^\\w{2}$",
+                "type": "string"
+              },
+              "type": "array"
+            }
+          ],
+          "description": "The ISO 3166-1 alpha-2 country code or list of country codes to match.",
+          "minLength": 1,
+          "title": "Value"
+        }
+      },
+      "required": [
+        "field",
+        "operator",
+        "value"
+      ],
+      "title": "GeoCountryCondition",
+      "type": "object"
+    },
+    "service_config__waf_conditions__HeaderCondition": {
+      "properties": {
+        "field": {
+          "const": "http.request.header",
+          "description": "HTTP request header.",
+          "title": "Field",
+          "type": "string"
+        },
+        "field_key": {
+          "description": "Name of the header to inspect.",
+          "pattern": "^[!#$%&'*+\\-.^_`|~0-9A-Za-z]+$",
+          "title": "Field Key",
+          "type": "string"
+        },
+        "operator": {
+          "$ref": "#/definitions/service_config__waf_conditions__HeaderOperator",
+          "description": "String matching operator applied to the header value."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Header value(s) to match.",
+          "title": "Value"
+        }
+      },
+      "required": [
+        "field",
+        "operator",
+        "value",
+        "field_key"
+      ],
+      "title": "HeaderCondition",
+      "type": "object"
+    },
+    "service_config__waf_conditions__HeaderOperator": {
+      "enum": [
+        "eq",
+        "ne",
+        "regex",
+        "not_regex",
+        "contains",
+        "not_contains",
+        "begins_with",
+        "not_begins_with",
+        "ends_with",
+        "not_ends_with",
+        "contains_word",
+        "not_contains_word",
+        "exists",
+        "does_not_exist",
+        "in",
+        "not_in"
+      ],
+      "title": "HeaderOperator",
+      "type": "string"
+    },
+    "service_config__waf_conditions__IpCondition": {
+      "properties": {
+        "field": {
+          "const": "client.ip.address",
+          "description": "Client IP address.",
+          "title": "Field",
+          "type": "string"
+        },
+        "operator": {
+          "$ref": "#/definitions/service_config__waf_conditions__IpOperator",
+          "description": "IP matching operator."
+        },
+        "value": {
+          "description": "A comma-separated list of IP addresses or CIDR ranges to match.",
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "field",
+        "operator",
+        "value"
+      ],
+      "title": "IpCondition",
+      "type": "object"
+    },
+    "service_config__waf_conditions__IpOperator": {
+      "enum": [
+        "ip_match",
+        "not_ip_match"
+      ],
+      "title": "IpOperator",
+      "type": "string"
+    },
+    "service_config__waf_conditions__PathCondition": {
+      "properties": {
+        "field": {
+          "const": "http.request.path",
+          "description": "HTTP request path.",
+          "title": "Field",
+          "type": "string"
+        },
+        "operator": {
+          "$ref": "#/definitions/service_config__waf_conditions__PathOperator",
+          "description": "String matching operator applied to the path."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          ],
+          "description": "The path(s) to match. Must start with '/' unless operator is 'regex'.",
+          "minLength": 1,
+          "title": "Value"
+        }
+      },
+      "required": [
+        "field",
+        "operator",
+        "value"
+      ],
+      "title": "PathCondition",
+      "type": "object"
+    },
+    "service_config__waf_conditions__PathOperator": {
+      "enum": [
+        "eq",
+        "ne",
+        "regex",
+        "not_regex",
+        "contains",
+        "not_contains",
+        "begins_with",
+        "not_begins_with",
+        "ends_with",
+        "not_ends_with",
+        "contains_word",
+        "not_contains_word",
+        "in",
+        "not_in"
+      ],
+      "title": "PathOperator",
+      "type": "string"
+    },
+    "service_config__waf_conditions__QueryParamCondition": {
+      "properties": {
+        "field": {
+          "const": "http.request.query_param",
+          "description": "HTTP request query parameter.",
+          "title": "Field",
+          "type": "string"
+        },
+        "field_key": {
+          "description": "Name of the query parameter to inspect.",
+          "title": "Field Key",
+          "type": "string"
+        },
+        "operator": {
+          "$ref": "#/definitions/service_config__waf_conditions__QueryParamOperator",
+          "description": "String matching operator applied to the query parameter value."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Query parameter value(s) to match.",
+          "title": "Value"
+        }
+      },
+      "required": [
+        "field",
+        "operator",
+        "value",
+        "field_key"
+      ],
+      "title": "QueryParamCondition",
+      "type": "object"
+    },
+    "service_config__waf_conditions__QueryParamOperator": {
+      "enum": [
+        "eq",
+        "ne",
+        "regex",
+        "not_regex",
+        "contains",
+        "not_contains",
+        "begins_with",
+        "not_begins_with",
+        "ends_with",
+        "not_ends_with",
+        "contains_word",
+        "not_contains_word",
+        "exists",
+        "does_not_exist",
+        "in",
+        "not_in"
+      ],
+      "title": "QueryParamOperator",
+      "type": "string"
+    }
+  }
+}

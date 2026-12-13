@@ -1,0 +1,2632 @@
+{
+  "definitions": {
+    "Behavior": {
+      "description": "Represents a conditional behavior rule applied to a subset of service traffic.",
+      "properties": {
+        "action": {
+          "$ref": "#/definitions/BehaviorAction",
+          "description": "Actions applied to requests matching the condition."
+        },
+        "condition": {
+          "$ref": "#/definitions/BehaviorConditionOr",
+          "description": "Condition that requests must match for this behavior to apply."
+        },
+        "name": {
+          "description": "Behavior name. Must be unique and cannot be 'default'.",
+          "maxLength": 255,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "uuid": {
+          "description": "The primary key.",
+          "format": "uuid",
+          "title": "Uuid",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "condition"
+      ],
+      "title": "Behavior",
+      "type": "object"
+    },
+    "BehaviorAction": {
+      "description": "Defines all configurable behavior actions for request/response, caching, and security.",
+      "properties": {
+        "add_cache_tag": {
+          "anyOf": [
+            {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "type": "array",
+              "uniqueItems": true
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Tags cached content with non-empty names, enabling targeted cache purging by tag.",
+          "title": "Add Cache Tag"
+        },
+        "allow_access_only_from_ip": {
+          "anyOf": [
+            {
+              "items": {
+                "format": "ipvanyinterface",
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Allows access only from the specified IP addresses or CIDR ranges, denying all others.",
+          "title": "Allow Access Only From Ip"
+        },
+        "allow_transfer_encoding": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Allows Transfer-Encoding headers to be passed through to the origin.",
+          "title": "Allow Transfer Encoding"
+        },
+        "allowed_methods": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/definitions/HttpMethod"
+              },
+              "type": "array",
+              "uniqueItems": true
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Restricts the HTTP methods accepted by the CDN; requests using disallowed methods receive a 405 response.",
+          "title": "Allowed Methods"
+        },
+        "browser_cache_ttl": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Duration in seconds the browser is allowed to cache the content (sets Cache-Control max-age on the response). Cannot be combined with a Cache-Control response header.",
+          "title": "Browser Cache Ttl"
+        },
+        "cache_behavior": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/CacheBehavior"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Caching policy for matched requests. When bypass_cache is false, cached_methods must be provided; when bypass_cache is true, cached_methods must be absent."
+        },
+        "cache_key": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/CacheKey"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Defines which request components (headers, cookies, query params, country, device type) form the cache key used to store and look up objects in the CDN cache."
+        },
+        "cache_tag_response_header": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Name of an origin response header that contains cache tags, enabling tag-based purging on CDN providers that do not natively support that header.",
+          "title": "Cache Tag Response Header"
+        },
+        "cache_ttl": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Duration in seconds the CDN is allowed to keep content in cache. After expiry the CDN revalidates the content with the origin using an IMS request.",
+          "title": "Cache Ttl"
+        },
+        "compression": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Enables CDN compression of compressible responses before delivery to end-users.",
+          "title": "Compression"
+        },
+        "cors": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/CorsConfig"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Configures CORS headers (Allow-Origin, Allow-Headers, Allow-Methods, etc.) added to end-user responses."
+        },
+        "deny_access": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Denies access to all requests that match the behavior condition.",
+          "title": "Deny Access"
+        },
+        "deny_access_by_ip": {
+          "anyOf": [
+            {
+              "items": {
+                "format": "ipvanyinterface",
+                "type": "string"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Denies access from the specified IP addresses or CIDR ranges.",
+          "title": "Deny Access By Ip"
+        },
+        "deny_access_by_time": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/definitions/TimeConstraint"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Denies access during specified time periods, which can be fixed windows or recurring intervals.",
+          "title": "Deny Access By Time"
+        },
+        "enable_websockets": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Enables WebSocket protocol support for this behavior.",
+          "title": "Enable Websockets"
+        },
+        "follow_redirects": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Enables the CDN to follow origin redirect responses and return the final content to the end-user.",
+          "title": "Follow Redirects"
+        },
+        "generate_preflight": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/GeneratePreflight"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Generates CORS preflight responses at the edge without forwarding the OPTIONS request to the origin."
+        },
+        "host_header_override": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Overrides the Host header value sent in requests to the origin.",
+          "title": "Host Header Override"
+        },
+        "host_header_use_origin": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "If true, uses the origin's own domain as the Host header value sent to the origin.",
+          "title": "Host Header Use Origin"
+        },
+        "large_files_optimization": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Enables segmented caching for files over 50 MB, improving cache efficiency for large assets.",
+          "title": "Large Files Optimization"
+        },
+        "logs_streaming": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/LogsStreaming"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Streams CDN access logs to a configured log destination in a unified format."
+        },
+        "origin_cache_control": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "If enabled, the CDN honors the Cache-Control header returned by the origin (disabled by default).",
+          "title": "Origin Cache Control"
+        },
+        "origin_response_headers": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/definitions/HttpHeaderAction"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Removes or modifies origin response headers before the content is stored in the CDN cache, allowing you to suppress headers such as Cache-Control that would otherwise affect caching.",
+          "title": "Origin Response Headers"
+        },
+        "override_origin": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/OverrideOrigin"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Override origin settings for this behavior. If not specified, the origin settings from the domain mappings configuration are used."
+        },
+        "redirect": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Redirect"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Sends a redirect response to the specified destination URL, optionally matching a source path pattern."
+        },
+        "remove_query_strings": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Removes specified query parameters from the request URI before forwarding to the origin.",
+          "title": "Remove Query Strings"
+        },
+        "replace_response_content_from_url": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "deprecated": true,
+          "description": "Returns a response generated by the origin at the specified fixed path, replacing the normal response for matched requests. Use `status_code_custom_response` instead.",
+          "title": "Replace Response Content From Url"
+        },
+        "request_collapsing": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Combines multiple concurrent cache-miss requests for the same object into a single origin request.",
+          "title": "Request Collapsing"
+        },
+        "request_headers": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/definitions/HttpHeaderAction"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Adds or removes custom headers on requests forwarded to the origin.",
+          "title": "Request Headers"
+        },
+        "response_headers": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/definitions/HttpHeaderAction"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Adds or removes custom headers on responses sent to end-users. Cannot be used to set CORS headers; use the cors action for that.",
+          "title": "Response Headers"
+        },
+        "set_provider_name_request_header": {
+          "anyOf": [
+            {
+              "pattern": "^[!#$%&'*+\\-.^_`|~0-9A-Za-z]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Adds a request header to origin requests whose value is the name of the CDN serving the request.",
+          "title": "Set Provider Name Request Header"
+        },
+        "set_provider_name_response_header": {
+          "anyOf": [
+            {
+              "pattern": "^[!#$%&'*+\\-.^_`|~0-9A-Za-z]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Adds a response header to end-user responses whose value is the name of the CDN serving the request.",
+          "title": "Set Provider Name Response Header"
+        },
+        "stale_ttl": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Duration in seconds the CDN may serve expired (stale) content when the origin is unavailable or slow to respond.",
+          "title": "Stale Ttl"
+        },
+        "status_code_browser_cache": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/definitions/StatusCodeBrowserCache"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Overrides the browser Cache-Control TTL for specific HTTP status codes or groups (e.g., 4xx).",
+          "title": "Status Code Browser Cache"
+        },
+        "status_code_cache": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/definitions/StatusCodeCache"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Overrides CDN cache behavior and TTL for specific HTTP status codes or groups (e.g., 4xx, 5xx), useful for controlling error caching.",
+          "title": "Status Code Cache"
+        },
+        "status_code_custom_response": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/definitions/StatusCodeCustomResponse"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Maps HTTP status codes to custom response resource URLs.",
+          "title": "Status Code Custom Response"
+        },
+        "true_client_ip": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Adds a True-Client-IP header containing the end-user's real IP address to requests forwarded to the origin.",
+          "title": "True Client Ip"
+        },
+        "unmanaged_behavior": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/definitions/UnmanagedBehavior"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Provider-specific custom code or configuration executed only on the designated CDN provider.",
+          "title": "Unmanaged Behavior"
+        },
+        "url_rewrites": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/definitions/UrlRewrite"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Rewrites the request path before retrieving content from cache or origin. The destination can be a static string or derived from a regex capture group.",
+          "title": "Url Rewrites"
+        },
+        "url_signing": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Enables URL signature verification before allowing access to content. Requires at least one signed URL key to be configured on the service.",
+          "title": "Url Signing"
+        },
+        "viewer_protocol": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/ViewerProtocol"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Controls the viewer-facing protocol policy: accept HTTP and HTTPS, redirect HTTP to HTTPS, or allow HTTPS only (returns 403 for HTTP)."
+        }
+      },
+      "title": "BehaviorAction",
+      "type": "object"
+    },
+    "BehaviorConditionAnd": {
+      "properties": {
+        "and": {
+          "description": "Conditions that must all match (logical AND) for this group to match.",
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "client.device.is_mobile": "#/definitions/ClientDeviceIsMobileCondition",
+                "client.geo.country": "#/definitions/service_config__behavior_conditions__GeoCountryCondition",
+                "client.ip": "#/definitions/service_config__behavior_conditions__IpCondition",
+                "http.request.domain": "#/definitions/DomainCondition",
+                "http.request.header": "#/definitions/service_config__behavior_conditions__HeaderCondition",
+                "http.request.method": "#/definitions/MethodCondition",
+                "http.request.path": "#/definitions/service_config__behavior_conditions__PathCondition",
+                "http.request.query_param": "#/definitions/service_config__behavior_conditions__QueryParamCondition",
+                "http.response.header": "#/definitions/service_config__behavior_conditions__HeaderCondition",
+                "http.response.status_code": "#/definitions/StatusCodeCondition"
+              },
+              "propertyName": "field"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/definitions/DomainCondition"
+              },
+              {
+                "$ref": "#/definitions/service_config__behavior_conditions__HeaderCondition"
+              },
+              {
+                "$ref": "#/definitions/service_config__behavior_conditions__IpCondition"
+              },
+              {
+                "$ref": "#/definitions/service_config__behavior_conditions__PathCondition"
+              },
+              {
+                "$ref": "#/definitions/ClientDeviceIsMobileCondition"
+              },
+              {
+                "$ref": "#/definitions/service_config__behavior_conditions__GeoCountryCondition"
+              },
+              {
+                "$ref": "#/definitions/MethodCondition"
+              },
+              {
+                "$ref": "#/definitions/service_config__behavior_conditions__QueryParamCondition"
+              },
+              {
+                "$ref": "#/definitions/StatusCodeCondition"
+              }
+            ]
+          },
+          "minItems": 1,
+          "title": "And",
+          "type": "array"
+        }
+      },
+      "required": [
+        "and"
+      ],
+      "title": "BehaviorConditionAnd",
+      "type": "object"
+    },
+    "BehaviorConditionOr": {
+      "properties": {
+        "or": {
+          "description": "Condition groups where at least one must match (logical OR).",
+          "items": {
+            "$ref": "#/definitions/BehaviorConditionAnd"
+          },
+          "minItems": 1,
+          "title": "Or",
+          "type": "array"
+        }
+      },
+      "required": [
+        "or"
+      ],
+      "title": "BehaviorConditionOr",
+      "type": "object"
+    },
+    "CacheBehavior": {
+      "description": "Defines whether requests are cached or bypass cache.",
+      "properties": {
+        "bypass_cache": {
+          "description": "If true, the CDN skips the cache and always fetches from origin.",
+          "title": "Bypass Cache",
+          "type": "boolean"
+        },
+        "cached_methods": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/definitions/HttpMethod"
+              },
+              "type": "array",
+              "uniqueItems": true
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "HTTP methods whose responses are eligible for caching. Required when bypass_cache is false.",
+          "title": "Cached Methods"
+        }
+      },
+      "required": [
+        "bypass_cache"
+      ],
+      "title": "CacheBehavior",
+      "type": "object"
+    },
+    "CacheBehaviorDefault": {
+      "description": "Defines whether requests are cached or bypass cache.\nThis class is used for the default behavior with less strict validation.",
+      "properties": {
+        "bypass_cache": {
+          "description": "If true, the CDN skips the cache and always fetches from origin.",
+          "title": "Bypass Cache",
+          "type": "boolean"
+        },
+        "cached_methods": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/definitions/HttpMethod"
+              },
+              "type": "array",
+              "uniqueItems": true
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "HTTP methods whose responses are eligible for caching.",
+          "title": "Cached Methods"
+        }
+      },
+      "required": [
+        "bypass_cache"
+      ],
+      "title": "CacheBehaviorDefault",
+      "type": "object"
+    },
+    "CacheKey": {
+      "description": "Controls cache-key composition for CDN caching decisions.",
+      "properties": {
+        "cookies": {
+          "description": "Cookie names included in the cache key. ",
+          "items": {
+            "type": "string"
+          },
+          "title": "Cookies",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "country": {
+          "default": false,
+          "description": "Whether the visitor's country is included in the cache key.",
+          "title": "Country",
+          "type": "boolean"
+        },
+        "device_type": {
+          "default": false,
+          "description": "Whether the visitor's device type is included in the cache key.",
+          "title": "Device Type",
+          "type": "boolean"
+        },
+        "headers": {
+          "description": "Request headers included in the cache key.",
+          "items": {
+            "pattern": "^[!#$%&'*+\\-.^_`|~0-9A-Za-z]+$",
+            "type": "string"
+          },
+          "title": "Headers",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "query_params": {
+          "description": "Query parameter names used to filter the cache key. When non-empty, acts as a whitelist (INCLUDE) or blacklist (EXCLUDE) depending on query_params_mode. When empty, INCLUDE means no query params vary the cache key and EXCLUDE means all query params vary the cache key.",
+          "items": {
+            "maxLength": 2048,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Query Params",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "query_params_mode": {
+          "$ref": "#/definitions/QueryParamsMode",
+          "default": "include",
+          "description": "Controls how query_params are applied to the cache key: INCLUDE with non-empty list = include only the listed params (whitelist); INCLUDE with empty list = no query params in cache key (none); EXCLUDE with non-empty list = include all params except the listed ones (blacklist); EXCLUDE with empty list = all query params vary the cache key (all)."
+        }
+      },
+      "required": [
+        "headers",
+        "cookies",
+        "query_params"
+      ],
+      "title": "CacheKey",
+      "type": "object"
+    },
+    "ClientDeviceIsMobileCondition": {
+      "properties": {
+        "field": {
+          "const": "client.device.is_mobile",
+          "description": "Whether the client device is mobile.",
+          "title": "Field",
+          "type": "string"
+        },
+        "operator": {
+          "$ref": "#/definitions/ClientDeviceIsMobileOperator",
+          "description": "Equality operator applied to the mobile-device check."
+        },
+        "value": {
+          "description": "Expected mobile-device state to match.",
+          "title": "Value",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "field",
+        "operator",
+        "value"
+      ],
+      "title": "ClientDeviceIsMobileCondition",
+      "type": "object"
+    },
+    "ClientDeviceIsMobileOperator": {
+      "enum": [
+        "eq",
+        "ne"
+      ],
+      "title": "ClientDeviceIsMobileOperator",
+      "type": "string"
+    },
+    "CorsAllowOrigin": {
+      "description": "Specifies Access-Control-Allow-Origin behavior for CORS handling.",
+      "properties": {
+        "mode": {
+          "$ref": "#/definitions/CorsAllowOriginMode",
+          "description": "Access-Control-Allow-Origin policy: all origins, specific origins, or reflect the request origin."
+        },
+        "origins": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Allowed origin URLs. Required when mode is 'specific'.",
+          "title": "Origins"
+        },
+        "override": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Whether to override an existing Access-Control-Allow-Origin header from the origin.",
+          "title": "Override"
+        }
+      },
+      "required": [
+        "mode"
+      ],
+      "title": "CorsAllowOrigin",
+      "type": "object"
+    },
+    "CorsAllowOriginMode": {
+      "enum": [
+        "all",
+        "specific",
+        "from_request"
+      ],
+      "title": "CorsAllowOriginMode",
+      "type": "string"
+    },
+    "CorsConfig": {
+      "description": "Aggregates CORS policies applied to edge responses.",
+      "properties": {
+        "allow_credentials": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Whether to set Access-Control-Allow-Credentials to true.",
+          "title": "Allow Credentials"
+        },
+        "allow_headers": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/CorsHeaderList"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Access-Control-Allow-Headers policy."
+        },
+        "allow_methods": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/CorsMethodList"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Access-Control-Allow-Methods policy."
+        },
+        "allow_origin": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/CorsAllowOrigin"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Access-Control-Allow-Origin policy."
+        },
+        "expose_headers": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/CorsHeaderList"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Access-Control-Expose-Headers policy."
+        },
+        "max_age": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Value in seconds for the Access-Control-Max-Age header.",
+          "title": "Max Age"
+        },
+        "override_allow_credentials": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Whether to override an existing Access-Control-Allow-Credentials header from the origin.",
+          "title": "Override Allow Credentials"
+        },
+        "override_max_age": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Whether to override an existing Access-Control-Max-Age header from the origin.",
+          "title": "Override Max Age"
+        }
+      },
+      "title": "CorsConfig",
+      "type": "object"
+    },
+    "CorsHeaderList": {
+      "description": "Defines a CORS header list policy (all or specific values).",
+      "properties": {
+        "mode": {
+          "$ref": "#/definitions/CorsListMode",
+          "description": "Whether to allow/expose all headers or only the specified values."
+        },
+        "override": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Whether to override an existing header from the origin.",
+          "title": "Override"
+        },
+        "values": {
+          "anyOf": [
+            {
+              "items": {
+                "pattern": "^[!#$%&'*+\\-.^_`|~0-9A-Za-z]+$",
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Header names to allow or expose. Required when mode is 'specific'.",
+          "title": "Values"
+        }
+      },
+      "required": [
+        "mode"
+      ],
+      "title": "CorsHeaderList",
+      "type": "object"
+    },
+    "CorsListMode": {
+      "enum": [
+        "all",
+        "specific"
+      ],
+      "title": "CorsListMode",
+      "type": "string"
+    },
+    "CorsMethodList": {
+      "description": "Defines a CORS method list policy (all or specific methods).",
+      "properties": {
+        "mode": {
+          "$ref": "#/definitions/CorsListMode",
+          "description": "Whether to allow/expose all methods or only the specified values."
+        },
+        "override": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Whether to override an existing header from the origin.",
+          "title": "Override"
+        },
+        "values": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/definitions/HttpMethod"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "HTTP methods to allow or expose. Required when mode is 'specific'.",
+          "title": "Values"
+        }
+      },
+      "required": [
+        "mode"
+      ],
+      "title": "CorsMethodList",
+      "type": "object"
+    },
+    "DateTimeWindow": {
+      "description": "Represents an absolute start/end time window for time-based conditions.",
+      "properties": {
+        "end_date": {
+          "description": "Window end as a Unix timestamp in milliseconds, in UTC years 2000 to 2099. Must be greater than start_date.",
+          "exclusiveMaximum": 4102444800000,
+          "minimum": 946684800000,
+          "title": "End Date",
+          "type": "integer"
+        },
+        "start_date": {
+          "description": "Window start as a Unix timestamp in milliseconds, in UTC years 2000 to 2099.",
+          "exclusiveMaximum": 4102444800000,
+          "minimum": 946684800000,
+          "title": "Start Date",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "start_date",
+        "end_date"
+      ],
+      "title": "DateTimeWindow",
+      "type": "object"
+    },
+    "DefaultBehavior": {
+      "description": "Represents the mandatory baseline behavior applied to all service traffic.",
+      "properties": {
+        "action": {
+          "$ref": "#/definitions/DefaultBehaviorAction",
+          "description": "Actions applied to all requests that do not match any conditional behavior."
+        },
+        "uuid": {
+          "description": "The primary key.",
+          "format": "uuid",
+          "title": "Uuid",
+          "type": "string"
+        }
+      },
+      "title": "DefaultBehavior",
+      "type": "object"
+    },
+    "DefaultBehaviorAction": {
+      "description": "Defines the action fields in the default behavior.",
+      "properties": {
+        "add_cache_tag": {
+          "anyOf": [
+            {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "type": "array",
+              "uniqueItems": true
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Tags cached content with non-empty names, enabling targeted cache purging by tag.",
+          "title": "Add Cache Tag"
+        },
+        "allow_access_only_from_ip": {
+          "anyOf": [
+            {
+              "items": {
+                "format": "ipvanyinterface",
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Allows access only from the specified IP addresses or CIDR ranges, denying all others.",
+          "title": "Allow Access Only From Ip"
+        },
+        "allow_transfer_encoding": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Allows Transfer-Encoding headers to be passed through to the origin.",
+          "title": "Allow Transfer Encoding"
+        },
+        "allowed_methods": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/definitions/HttpMethod"
+              },
+              "type": "array",
+              "uniqueItems": true
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Restricts the HTTP methods accepted by the CDN; requests using disallowed methods receive a 405 response.",
+          "title": "Allowed Methods"
+        },
+        "browser_cache_ttl": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Duration in seconds the browser is allowed to cache the content (sets Cache-Control max-age on the response). Cannot be combined with a Cache-Control response header.",
+          "title": "Browser Cache Ttl"
+        },
+        "cache_behavior": {
+          "$ref": "#/definitions/CacheBehaviorDefault",
+          "description": "Controls whether the CDN caches content (Cache) or bypasses the cache (Bypass) for matched requests."
+        },
+        "cache_key": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/CacheKey"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Defines which request components (headers, cookies, query params, country, device type) form the cache key used to store and look up objects in the CDN cache."
+        },
+        "cache_tag_response_header": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Name of an origin response header that contains cache tags, enabling tag-based purging on CDN providers that do not natively support that header.",
+          "title": "Cache Tag Response Header"
+        },
+        "cache_ttl": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Duration in seconds the CDN is allowed to keep content in cache. After expiry the CDN revalidates the content with the origin using an IMS request.",
+          "title": "Cache Ttl"
+        },
+        "compression": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Enables CDN compression of compressible responses before delivery to end-users.",
+          "title": "Compression"
+        },
+        "cors": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/CorsConfig"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Configures CORS headers (Allow-Origin, Allow-Headers, Allow-Methods, etc.) added to end-user responses."
+        },
+        "deny_access": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Denies access to all requests that match the behavior condition.",
+          "title": "Deny Access"
+        },
+        "deny_access_by_ip": {
+          "anyOf": [
+            {
+              "items": {
+                "format": "ipvanyinterface",
+                "type": "string"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Denies access from the specified IP addresses or CIDR ranges.",
+          "title": "Deny Access By Ip"
+        },
+        "deny_access_by_time": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/definitions/TimeConstraint"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Denies access during specified time periods, which can be fixed windows or recurring intervals.",
+          "title": "Deny Access By Time"
+        },
+        "enable_websockets": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Enables WebSocket protocol support for this behavior.",
+          "title": "Enable Websockets"
+        },
+        "follow_redirects": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Enables the CDN to follow origin redirect responses and return the final content to the end-user.",
+          "title": "Follow Redirects"
+        },
+        "generate_preflight": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/GeneratePreflight"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Generates CORS preflight responses at the edge without forwarding the OPTIONS request to the origin."
+        },
+        "host_header_override": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Overrides the Host header value sent in requests to the origin.",
+          "title": "Host Header Override"
+        },
+        "host_header_use_origin": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "If true, uses the origin's own domain as the Host header value sent to the origin.",
+          "title": "Host Header Use Origin"
+        },
+        "large_files_optimization": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Enables segmented caching for files over 50 MB, improving cache efficiency for large assets.",
+          "title": "Large Files Optimization"
+        },
+        "logs_streaming": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/LogsStreaming"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Streams CDN access logs to a configured log destination in a unified format."
+        },
+        "origin_cache_control": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "If enabled, the CDN honors the Cache-Control header returned by the origin (disabled by default).",
+          "title": "Origin Cache Control"
+        },
+        "origin_response_headers": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/definitions/HttpHeaderAction"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Removes or modifies origin response headers before the content is stored in the CDN cache, allowing you to suppress headers such as Cache-Control that would otherwise affect caching.",
+          "title": "Origin Response Headers"
+        },
+        "override_origin": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/OverrideOrigin"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Override origin settings for this behavior. If not specified, the origin settings from the domain mappings configuration are used."
+        },
+        "redirect": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Redirect"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Sends a redirect response to the specified destination URL, optionally matching a source path pattern."
+        },
+        "remove_query_strings": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Removes specified query parameters from the request URI before forwarding to the origin.",
+          "title": "Remove Query Strings"
+        },
+        "replace_response_content_from_url": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "deprecated": true,
+          "description": "Returns a response generated by the origin at the specified fixed path, replacing the normal response for matched requests. Use `status_code_custom_response` instead.",
+          "title": "Replace Response Content From Url"
+        },
+        "request_collapsing": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Combines multiple concurrent cache-miss requests for the same object into a single origin request.",
+          "title": "Request Collapsing"
+        },
+        "request_headers": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/definitions/HttpHeaderAction"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Adds or removes custom headers on requests forwarded to the origin.",
+          "title": "Request Headers"
+        },
+        "response_headers": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/definitions/HttpHeaderAction"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Adds or removes custom headers on responses sent to end-users. Cannot be used to set CORS headers; use the cors action for that.",
+          "title": "Response Headers"
+        },
+        "set_provider_name_request_header": {
+          "anyOf": [
+            {
+              "pattern": "^[!#$%&'*+\\-.^_`|~0-9A-Za-z]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Adds a request header to origin requests whose value is the name of the CDN serving the request.",
+          "title": "Set Provider Name Request Header"
+        },
+        "set_provider_name_response_header": {
+          "anyOf": [
+            {
+              "pattern": "^[!#$%&'*+\\-.^_`|~0-9A-Za-z]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Adds a response header to end-user responses whose value is the name of the CDN serving the request.",
+          "title": "Set Provider Name Response Header"
+        },
+        "stale_ttl": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Duration in seconds the CDN may serve expired (stale) content when the origin is unavailable or slow to respond.",
+          "title": "Stale Ttl"
+        },
+        "status_code_browser_cache": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/definitions/StatusCodeBrowserCache"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Overrides the browser Cache-Control TTL for specific HTTP status codes or groups (e.g., 4xx).",
+          "title": "Status Code Browser Cache"
+        },
+        "status_code_cache": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/definitions/StatusCodeCache"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Overrides CDN cache behavior and TTL for specific HTTP status codes or groups (e.g., 4xx, 5xx), useful for controlling error caching.",
+          "title": "Status Code Cache"
+        },
+        "status_code_custom_response": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/definitions/StatusCodeCustomResponse"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Maps HTTP status codes to custom response resource URLs.",
+          "title": "Status Code Custom Response"
+        },
+        "true_client_ip": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Adds a True-Client-IP header containing the end-user's real IP address to requests forwarded to the origin.",
+          "title": "True Client Ip"
+        },
+        "unmanaged_behavior": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/definitions/UnmanagedBehavior"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Provider-specific custom code or configuration executed only on the designated CDN provider.",
+          "title": "Unmanaged Behavior"
+        },
+        "url_rewrites": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/definitions/UrlRewrite"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Rewrites the request path before retrieving content from cache or origin. The destination can be a static string or derived from a regex capture group.",
+          "title": "Url Rewrites"
+        },
+        "url_signing": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Enables URL signature verification before allowing access to content. Requires at least one signed URL key to be configured on the service.",
+          "title": "Url Signing"
+        },
+        "viewer_protocol": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/ViewerProtocol"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Controls the viewer-facing protocol policy: accept HTTP and HTTPS, redirect HTTP to HTTPS, or allow HTTPS only (returns 403 for HTTP)."
+        }
+      },
+      "title": "DefaultBehaviorAction",
+      "type": "object"
+    },
+    "DomainCondition": {
+      "properties": {
+        "field": {
+          "const": "http.request.domain",
+          "description": "HTTP request domain.",
+          "title": "Field",
+          "type": "string"
+        },
+        "operator": {
+          "$ref": "#/definitions/DomainOperator",
+          "description": "String matching operator applied to the domain."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          ],
+          "description": "The domain(s) to match.",
+          "minLength": 1,
+          "title": "Value"
+        }
+      },
+      "required": [
+        "field",
+        "operator",
+        "value"
+      ],
+      "title": "DomainCondition",
+      "type": "object"
+    },
+    "DomainMappingTargetType": {
+      "enum": [
+        "origin",
+        "origin_set"
+      ],
+      "title": "DomainMappingTargetType",
+      "type": "string"
+    },
+    "DomainOperator": {
+      "enum": [
+        "eq",
+        "ne",
+        "match",
+        "not_match",
+        "regex",
+        "not_regex",
+        "matches_one_of",
+        "does_not_match_any_of",
+        "in",
+        "not_in"
+      ],
+      "title": "DomainOperator",
+      "type": "string"
+    },
+    "GeneratePreflight": {
+      "description": "Configures generated CORS preflight responses at the edge.",
+      "properties": {
+        "allowed_headers": {
+          "anyOf": [
+            {
+              "items": {
+                "pattern": "^[!#$%&'*+\\-.^_`|~0-9A-Za-z]+$",
+                "type": "string"
+              },
+              "type": "array",
+              "uniqueItems": true
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Request header names returned in generated Access-Control-Allow-Headers preflight responses.",
+          "title": "Allowed Headers"
+        },
+        "allowed_methods": {
+          "description": "HTTP methods returned in generated Access-Control-Allow-Methods preflight responses.",
+          "items": {
+            "$ref": "#/definitions/HttpMethod"
+          },
+          "title": "Allowed Methods",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "max_ttl": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Maximum time in seconds that browsers may cache generated CORS preflight responses.",
+          "title": "Max Ttl"
+        }
+      },
+      "title": "GeneratePreflight",
+      "type": "object"
+    },
+    "GeoCountryOperator": {
+      "enum": [
+        "eq",
+        "ne",
+        "in",
+        "not_in"
+      ],
+      "title": "GeoCountryOperator",
+      "type": "string"
+    },
+    "HttpHeaderAction": {
+      "description": "Defines a header mutation applied by a behavior on request or response flow.",
+      "properties": {
+        "delete": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Whether to delete the header instead of setting it.",
+          "title": "Delete"
+        },
+        "name": {
+          "description": "Name of the HTTP header to add, override, or delete.",
+          "pattern": "^[!#$%&'*+\\-.^_`|~0-9A-Za-z]+$",
+          "title": "Name",
+          "type": "string"
+        },
+        "override": {
+          "default": true,
+          "description": "Whether to override the header if it already exists.",
+          "title": "Override",
+          "type": "boolean"
+        },
+        "values": {
+          "anyOf": [
+            {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Values to set for the header.",
+          "title": "Values"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "HttpHeaderAction",
+      "type": "object"
+    },
+    "HttpMethod": {
+      "enum": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "DELETE",
+        "CONNECT",
+        "OPTIONS",
+        "TRACE",
+        "PATCH",
+        "QUERY"
+      ],
+      "title": "HttpMethod",
+      "type": "string"
+    },
+    "LogsStreaming": {
+      "description": "Enables and configures behavior-level streaming logs delivery.",
+      "properties": {
+        "destination": {
+          "description": "UUID of the log destination to stream traffic logs to.",
+          "format": "uuid",
+          "title": "Destination",
+          "type": "string"
+        },
+        "enabled": {
+          "default": true,
+          "description": "Whether log streaming is active for this behavior.",
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "sampling_percentage": {
+          "default": 100.0,
+          "description": "Percentage of requests to include in the log stream (1\u2013100). If omitted, 100% of requests are streamed.",
+          "exclusiveMinimum": 0,
+          "title": "Sampling Percentage",
+          "type": "number"
+        }
+      },
+      "required": [
+        "destination"
+      ],
+      "title": "LogsStreaming",
+      "type": "object"
+    },
+    "MethodCondition": {
+      "properties": {
+        "field": {
+          "const": "http.request.method",
+          "description": "HTTP request method.",
+          "title": "Field",
+          "type": "string"
+        },
+        "operator": {
+          "$ref": "#/definitions/MethodOperator",
+          "description": "Comparison operator applied to the HTTP method."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/definitions/HttpMethod"
+              },
+              "type": "array"
+            },
+            {
+              "$ref": "#/definitions/HttpMethod"
+            }
+          ],
+          "description": "HTTP method(s) to match.",
+          "title": "Value"
+        }
+      },
+      "required": [
+        "field",
+        "operator",
+        "value"
+      ],
+      "title": "MethodCondition",
+      "type": "object"
+    },
+    "MethodOperator": {
+      "enum": [
+        "eq",
+        "ne",
+        "in",
+        "not_in"
+      ],
+      "title": "MethodOperator",
+      "type": "string"
+    },
+    "OverrideOrigin": {
+      "properties": {
+        "target_id": {
+          "description": "Identifier of the target entity referenced by target_type.",
+          "format": "uuid",
+          "title": "Target Id",
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/definitions/DomainMappingTargetType",
+          "description": "Mapping target type: direct origin or origin set."
+        }
+      },
+      "required": [
+        "type",
+        "target_id"
+      ],
+      "title": "OverrideOrigin",
+      "type": "object"
+    },
+    "QueryParamsMode": {
+      "enum": [
+        "include",
+        "exclude"
+      ],
+      "title": "QueryParamsMode",
+      "type": "string"
+    },
+    "Redirect": {
+      "description": "Represents redirect configuration for mapping a source path to a destination URL/path.",
+      "properties": {
+        "destination": {
+          "description": "The destination URL or path to redirect to. ",
+          "maxLength": 2048,
+          "minLength": 1,
+          "title": "Destination",
+          "type": "string"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "maxLength": 2048,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional wildcard path to match in order to redirect multiple URLs",
+          "title": "Source"
+        }
+      },
+      "required": [
+        "destination"
+      ],
+      "title": "Redirect",
+      "type": "object"
+    },
+    "StatusCodeBrowserCache": {
+      "description": "Overrides browser cache TTL for specific status-code classes.",
+      "properties": {
+        "code": {
+          "description": "Browser response status code or class e.g., '4xx', '5xx'.",
+          "title": "Code",
+          "type": "string"
+        },
+        "ttl": {
+          "description": "Browser cache TTL in seconds to apply for the matched status code.",
+          "minimum": 0,
+          "title": "Ttl",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "code",
+        "ttl"
+      ],
+      "title": "StatusCodeBrowserCache",
+      "type": "object"
+    },
+    "StatusCodeCache": {
+      "description": "Overrides cache behavior and TTL for specific origin status-code classes.",
+      "properties": {
+        "bypass_cache": {
+          "default": false,
+          "description": "If true, skips caching for the matched status code.",
+          "title": "Bypass Cache",
+          "type": "boolean"
+        },
+        "code": {
+          "description": "Origin response status code or class e.g., '4xx', '5xx'.",
+          "title": "Code",
+          "type": "string"
+        },
+        "ttl": {
+          "description": "Cache TTL in seconds to apply for the matched status code.",
+          "minimum": 0,
+          "title": "Ttl",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "code",
+        "ttl"
+      ],
+      "title": "StatusCodeCache",
+      "type": "object"
+    },
+    "StatusCodeCondition": {
+      "properties": {
+        "field": {
+          "const": "http.response.status_code",
+          "description": "HTTP response status code.",
+          "title": "Field",
+          "type": "string"
+        },
+        "operator": {
+          "$ref": "#/definitions/StatusCodeOperator",
+          "description": "Comparison operator applied to the status code."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "maximum": 599,
+              "minimum": 100,
+              "type": "integer"
+            },
+            {
+              "items": {
+                "maximum": 599,
+                "minimum": 100,
+                "type": "integer"
+              },
+              "type": "array"
+            }
+          ],
+          "description": "HTTP status code(s) to match.",
+          "title": "Value"
+        }
+      },
+      "required": [
+        "field",
+        "operator",
+        "value"
+      ],
+      "title": "StatusCodeCondition",
+      "type": "object"
+    },
+    "StatusCodeCustomResponse": {
+      "description": "Maps HTTP status codes to custom response resources.",
+      "properties": {
+        "code": {
+          "description": "HTTP response status code (100-599).",
+          "pattern": "^[1-5][0-9]{2}$",
+          "title": "Code",
+          "type": "string"
+        },
+        "replace_response_code": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional HTTP status code to replace the original response code with.",
+          "title": "Replace Response Code"
+        },
+        "response_url": {
+          "description": "URL of the custom response resource returned for the matched status code.",
+          "title": "Response Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "response_url"
+      ],
+      "title": "StatusCodeCustomResponse",
+      "type": "object"
+    },
+    "StatusCodeOperator": {
+      "enum": [
+        "eq",
+        "ne",
+        "lt",
+        "gt",
+        "le",
+        "ge",
+        "in",
+        "not_in"
+      ],
+      "title": "StatusCodeOperator",
+      "type": "string"
+    },
+    "TimeConstraint": {
+      "description": "Wraps either a fixed window or a periodic schedule for time-based rules.",
+      "properties": {
+        "date_time_window": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/DateTimeWindow"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "A single absolute time window."
+        },
+        "time_periodic": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/TimePeriodic"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "A recurring schedule."
+        }
+      },
+      "title": "TimeConstraint",
+      "type": "object"
+    },
+    "TimePeriodic": {
+      "description": "Represents a recurring time schedule for periodic access control.",
+      "properties": {
+        "duration": {
+          "description": "Length of each active (deny) window.",
+          "exclusiveMinimum": 0,
+          "title": "Duration",
+          "type": "integer"
+        },
+        "duration_units": {
+          "$ref": "#/definitions/TimeUnits",
+          "description": "Time unit for duration (seconds, minutes, hours, or days)."
+        },
+        "repeat_period": {
+          "description": "Interval between the start of successive active windows.",
+          "exclusiveMinimum": 0,
+          "title": "Repeat Period",
+          "type": "integer"
+        },
+        "repeat_period_units": {
+          "$ref": "#/definitions/TimeUnits",
+          "description": "Time unit for repeat_period (seconds, minutes, hours, or days)."
+        },
+        "start_date": {
+          "description": "Schedule start as a Unix timestamp in milliseconds.",
+          "exclusiveMaximum": 4102444800000,
+          "minimum": 946684800000,
+          "title": "Start Date",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "start_date",
+        "duration",
+        "duration_units",
+        "repeat_period",
+        "repeat_period_units"
+      ],
+      "title": "TimePeriodic",
+      "type": "object"
+    },
+    "TimeUnits": {
+      "enum": [
+        "s",
+        "m",
+        "h",
+        "d"
+      ],
+      "title": "TimeUnits",
+      "type": "string"
+    },
+    "UnmanagedBehavior": {
+      "description": "Stores provider-specific behavior options that are not modeled natively.",
+      "properties": {
+        "name": {
+          "$ref": "#/definitions/service_config__config_base_model__ProviderName",
+          "description": "CDN provider this unmanaged option applies to."
+        },
+        "value": {
+          "description": "Provider-specific configuration value or code.",
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "value"
+      ],
+      "title": "UnmanagedBehavior",
+      "type": "object"
+    },
+    "UrlRewrite": {
+      "description": "Defines URL rewrite mapping from source path to destination path.",
+      "properties": {
+        "destination": {
+          "description": "Destination path to rewrite the request to.",
+          "title": "Destination",
+          "type": "string"
+        },
+        "source": {
+          "description": "Source path pattern to match for the rewrite.",
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "destination"
+      ],
+      "title": "UrlRewrite",
+      "type": "object"
+    },
+    "ViewerProtocol": {
+      "enum": [
+        "http_and_https",
+        "https_only",
+        "redirect_http_to_https"
+      ],
+      "title": "ViewerProtocol",
+      "type": "string"
+    },
+    "service_config__behavior_conditions__GeoCountryCondition": {
+      "properties": {
+        "field": {
+          "const": "client.geo.country",
+          "description": "Client geographic country.",
+          "title": "Field",
+          "type": "string"
+        },
+        "operator": {
+          "$ref": "#/definitions/GeoCountryOperator",
+          "description": "Comparison operator applied to the country match."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "pattern": "^\\w{2}$",
+              "type": "string"
+            },
+            {
+              "pattern": "^(continent|region)-.+$",
+              "type": "string"
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "pattern": "^\\w{2}$",
+                    "type": "string"
+                  },
+                  {
+                    "pattern": "^(continent|region)-.+$",
+                    "type": "string"
+                  }
+                ]
+              },
+              "type": "array"
+            }
+          ],
+          "description": "The ISO 3166-1 alpha-2 country code, or a 'continent-'/'region-' prefixed continent/region identifier, or a list of these to match.",
+          "minLength": 1,
+          "title": "Value"
+        }
+      },
+      "required": [
+        "field",
+        "operator",
+        "value"
+      ],
+      "title": "GeoCountryCondition",
+      "type": "object"
+    },
+    "service_config__behavior_conditions__HeaderCondition": {
+      "properties": {
+        "field": {
+          "description": "HTTP request or response header.",
+          "enum": [
+            "http.request.header",
+            "http.response.header"
+          ],
+          "title": "Field",
+          "type": "string"
+        },
+        "field_key": {
+          "description": "Name of the header to inspect.",
+          "pattern": "^[!#$%&'*+\\-.^_`|~0-9A-Za-z]+$",
+          "title": "Field Key",
+          "type": "string"
+        },
+        "operator": {
+          "$ref": "#/definitions/service_config__behavior_conditions__HeaderOperator",
+          "description": "String matching operator applied to the header value."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Header value(s) to match.",
+          "title": "Value"
+        }
+      },
+      "required": [
+        "field",
+        "operator",
+        "value",
+        "field_key"
+      ],
+      "title": "HeaderCondition",
+      "type": "object"
+    },
+    "service_config__behavior_conditions__HeaderOperator": {
+      "enum": [
+        "eq",
+        "ne",
+        "match",
+        "not_match",
+        "regex",
+        "not_regex",
+        "matches_one_of",
+        "does_not_match_any_of",
+        "in",
+        "not_in",
+        "exists",
+        "does_not_exist"
+      ],
+      "title": "HeaderOperator",
+      "type": "string"
+    },
+    "service_config__behavior_conditions__IpCondition": {
+      "properties": {
+        "field": {
+          "const": "client.ip",
+          "description": "Client IP address.",
+          "title": "Field",
+          "type": "string"
+        },
+        "operator": {
+          "$ref": "#/definitions/service_config__behavior_conditions__IpOperator",
+          "description": "Comparison operator applied to the IP match."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          ],
+          "description": "The IP address or CIDR range or list of IP addresses/CIDR ranges to match.",
+          "title": "Value"
+        }
+      },
+      "required": [
+        "field",
+        "operator",
+        "value"
+      ],
+      "title": "IpCondition",
+      "type": "object"
+    },
+    "service_config__behavior_conditions__IpOperator": {
+      "enum": [
+        "eq",
+        "ne",
+        "in",
+        "not_in"
+      ],
+      "title": "IpOperator",
+      "type": "string"
+    },
+    "service_config__behavior_conditions__PathCondition": {
+      "properties": {
+        "field": {
+          "const": "http.request.path",
+          "description": "HTTP request path.",
+          "title": "Field",
+          "type": "string"
+        },
+        "operator": {
+          "$ref": "#/definitions/service_config__behavior_conditions__PathOperator",
+          "description": "String matching operator applied to the path."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          ],
+          "description": "The path(s) to match. Must start with '/' unless operator is 'regex'.",
+          "minLength": 1,
+          "title": "Value"
+        }
+      },
+      "required": [
+        "field",
+        "operator",
+        "value"
+      ],
+      "title": "PathCondition",
+      "type": "object"
+    },
+    "service_config__behavior_conditions__PathOperator": {
+      "enum": [
+        "eq",
+        "ne",
+        "match",
+        "not_match",
+        "regex",
+        "not_regex",
+        "matches_one_of",
+        "does_not_match_any_of",
+        "in",
+        "not_in"
+      ],
+      "title": "PathOperator",
+      "type": "string"
+    },
+    "service_config__behavior_conditions__QueryParamCondition": {
+      "properties": {
+        "field": {
+          "const": "http.request.query_param",
+          "description": "HTTP request query parameter.",
+          "title": "Field",
+          "type": "string"
+        },
+        "field_key": {
+          "description": "Name of the query parameter to inspect.",
+          "title": "Field Key",
+          "type": "string"
+        },
+        "operator": {
+          "$ref": "#/definitions/service_config__behavior_conditions__QueryParamOperator",
+          "description": "String matching operator applied to the query parameter value."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Query parameter value(s) to match.",
+          "title": "Value"
+        }
+      },
+      "required": [
+        "field",
+        "operator",
+        "value",
+        "field_key"
+      ],
+      "title": "QueryParamCondition",
+      "type": "object"
+    },
+    "service_config__behavior_conditions__QueryParamOperator": {
+      "enum": [
+        "eq",
+        "ne",
+        "match",
+        "not_match",
+        "regex",
+        "not_regex",
+        "exists",
+        "does_not_exist",
+        "matches_one_of",
+        "does_not_match_any_of",
+        "in",
+        "not_in"
+      ],
+      "title": "QueryParamOperator",
+      "type": "string"
+    },
+    "service_config__config_base_model__ProviderName": {
+      "enum": [
+        "Akamai",
+        "Azure CDN",
+        "CacheFly",
+        "CDNetworks",
+        "Cloudflare",
+        "Cloudfront",
+        "Edgio",
+        "Fastly",
+        "Fastly Compute",
+        "GCore",
+        "GCPCloudCDN",
+        "GCPMediaCDN",
+        "Limelight",
+        "MainStreaming",
+        "Bunny",
+        "Other",
+        "vCDN",
+        "Azure Front Door"
+      ],
+      "title": "ProviderName",
+      "type": "string"
+    }
+  }
+}

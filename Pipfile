@@ -4,18 +4,19 @@ verify_ssl = true
 name = "pypi"
 
 [packages]
-"mcp[cli]" = ">=1.0.0"
-fastapi = ">=0.115.0"
-httpx = ">=0.27.0"
-uvicorn = ">=0.30.0"
-json-log-formatter = "*"
+"mcp[cli]" = "==1.30.0"
+fastapi = "==0.165.0"
+httpx = "==0.28.1"
+uvicorn = "==0.54.0"
+json-log-formatter = "==1.2.1"
+cryptography = "==50.0.2"
 
 [dev-packages]
-pytest = "*"
-pytest-asyncio = "*"
-pylint = "*"
-pylint-venv = "*"
-pytest-cov = "*"
+pytest = "==9.2.0"
+pytest-asyncio = "==1.5.0"
+pylint = "==4.1.4"
+pylint-venv = "==3.0.4"
+pytest-cov = "==7.1.0"
 
 [requires]
 python_version = "3.12"

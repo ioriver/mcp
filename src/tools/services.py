@@ -46,78 +46,6 @@ def register_service_tools(mcp: FastMCP, get_client: Callable[[], IoRiverClient]
         await get_client().delete_service(service_id)
         return "Service deleted successfully"
 
-    @mcp.tool(description="List all domains for a specific service")
-    async def list_domains(service_id: str) -> str:
-        """Args:
-            service_id: The service ID
-        """
-        data = await get_client().list_domains(service_id)
-        return json.dumps(data, indent=2)
-
-    @mcp.tool(description="Add a domain to a service. Required: domain (hostname string), aliases (list, can be empty), mappings (list of {target_id, target_type} objects, can be empty).")
-    async def create_domain(service_id: str, domain: dict) -> str:
-        """Args:
-            service_id: The service ID
-            domain: Domain object with fields: domain (required), aliases (required, list), mappings (required, list)
-        """
-        data = await get_client().create_domain(service_id, domain)
-        return json.dumps(data, indent=2)
-
-    @mcp.tool(description="Update an existing domain on a service. Fetch the domain first, modify fields, then submit.")
-    async def update_domain(service_id: str, domain_id: str, domain: dict) -> str:
-        """Args:
-            service_id: The service ID
-            domain_id: The domain ID to update
-            domain: Full domain object with updated fields
-        """
-        data = await get_client().update_domain(service_id, domain_id, domain)
-        return json.dumps(data, indent=2)
-
-    @mcp.tool(description="Delete a domain from a service.")
-    async def delete_domain(service_id: str, domain_id: str) -> str:
-        """Args:
-            service_id: The service ID
-            domain_id: The domain ID to delete
-        """
-        await get_client().delete_domain(service_id, domain_id)
-        return "Domain deleted successfully"
-
-    @mcp.tool(description="List all origins (backend servers) for a specific service")
-    async def list_origins(service_id: str) -> str:
-        """Args:
-            service_id: The service ID
-        """
-        data = await get_client().list_origins(service_id)
-        return json.dumps(data, indent=2)
-
-    @mcp.tool(description="Add an origin (backend server) to a service. Required: host. Optional: protocol (HTTP/HTTPS/MATCH), http_port, https_port, path, verify_tls, timeout_ms.")
-    async def create_origin(service_id: str, origin: dict) -> str:
-        """Args:
-            service_id: The service ID
-            origin: Origin object with fields: host (required, hostname or IP), protocol (optional, default HTTP), http_port, https_port, path, verify_tls, timeout_ms
-        """
-        data = await get_client().create_origin(service_id, origin)
-        return json.dumps(data, indent=2)
-
-    @mcp.tool(description="Update an existing origin on a service. Fetch the origin first, modify fields, then submit.")
-    async def update_origin(service_id: str, origin_id: str, origin: dict) -> str:
-        """Args:
-            service_id: The service ID
-            origin_id: The origin ID to update
-            origin: Full origin object with updated fields
-        """
-        data = await get_client().update_origin(service_id, origin_id, origin)
-        return json.dumps(data, indent=2)
-
-    @mcp.tool(description="Delete an origin from a service.")
-    async def delete_origin(service_id: str, origin_id: str) -> str:
-        """Args:
-            service_id: The service ID
-            origin_id: The origin ID to delete
-        """
-        await get_client().delete_origin(service_id, origin_id)
-        return "Origin deleted successfully"
-
     @mcp.tool(description="List all CDN providers attached to a specific service")
     async def list_service_providers(service_id: str) -> str:
         """Args:
@@ -180,36 +108,4 @@ def register_service_tools(mcp: FastMCP, get_client: Callable[[], IoRiverClient]
             new_certificate_id: The new certificate ID to use instead
         """
         data = await get_client().replace_certificate_in_service(service_id, service_certificate_id, new_certificate_id)
-        return json.dumps(data, indent=2)
-
-    @mcp.tool(description="List geo restrictions for a service. Geo restrictions allow or deny traffic from specific countries.")
-    async def list_geo_restrictions(service_id: str) -> str:
-        """Args:
-            service_id: The service ID
-        """
-        data = await get_client().list_geo_restrictions(service_id)
-        return json.dumps(data, indent=2)
-
-    @mcp.tool(description="List unified log destinations for a service (S3-compatible log export configurations)")
-    async def list_log_destinations(service_id: str) -> str:
-        """Args:
-            service_id: The service ID
-        """
-        data = await get_client().list_log_destinations(service_id)
-        return json.dumps(data, indent=2)
-
-    @mcp.tool(description="List protocol configurations for a service (HTTP/2, HTTP/3, IPv6 settings)")
-    async def list_protocol_configs(service_id: str) -> str:
-        """Args:
-            service_id: The service ID
-        """
-        data = await get_client().list_protocol_configs(service_id)
-        return json.dumps(data, indent=2)
-
-    @mcp.tool(description="List URL signing keys for a service (used for signed URL security)")
-    async def list_url_signing_keys(service_id: str) -> str:
-        """Args:
-            service_id: The service ID
-        """
-        data = await get_client().list_url_signing_keys(service_id)
         return json.dumps(data, indent=2)

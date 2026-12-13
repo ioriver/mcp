@@ -31,9 +31,17 @@ from tools.monitors import register_monitor_tools
 from tools.events import register_event_tools
 from tools.certificates import register_certificate_tools
 from tools.behaviors import register_behavior_tools
+from tools.domains import register_domain_tools
+from tools.edge_compute import register_edge_compute_tools
+from tools.log_destinations import register_log_destination_tools
+from tools.origins import register_origin_tools
+from tools.service_config import register_service_config_tools
+from tools.waf import register_waf_tools
+from tools.waf_tuning import register_waf_tuning_tools
 from tools.traffic_stats import register_traffic_stats_tools
 from tools.alerts import register_alert_tools
 from tools.account_providers import register_account_provider_tools
+from tools.audit_logs import register_audit_log_tools
 from ioriver import IoRiverClient
 
 sys.path.insert(0, os.path.dirname(__file__))
@@ -70,6 +78,14 @@ register_alert_tools(mcp, get_client)
 register_security_analytics_tools(mcp, get_client)
 register_traffic_stats_tools(mcp, get_client)
 register_behavior_tools(mcp, get_client)
+register_domain_tools(mcp, get_client)
+register_edge_compute_tools(mcp, get_client)
+register_log_destination_tools(mcp, get_client)
+register_origin_tools(mcp, get_client)
+register_service_config_tools(mcp, get_client)
+register_waf_tools(mcp, get_client)
+register_waf_tuning_tools(mcp, get_client)
+register_audit_log_tools(mcp, get_client)
 register_event_tools(mcp, get_client)
 register_traffic_policy_tools(mcp, get_client)
 register_traffic_analytics_tools(mcp, get_client)
